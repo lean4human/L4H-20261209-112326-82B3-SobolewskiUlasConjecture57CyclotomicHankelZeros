@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty digit list at u = 0 has sum 0. Any omitted leading zero digits contribute 0 to the paper sum.",
+      "clause": "weighted-binary-digits",
+      "conclusion": "Summing the weighted digit list gives exactly the scalar S(u,t) used as the Hankel entry.",
+      "definitions": "Nat.digits 2 u lists the binary digits least significant first. List.mapIdx multiplies each digit, cast to ℂ, by t raised to its zero-based position.",
+      "dependencies": "The digit list and indexed map supply radix expansion and positions, and the complex field supplies the powers and the finite sum.",
+      "hypotheses": "The input type ℕ imposes the nonnegativity of u, and the base is fixed to 2 throughout this target.",
+      "nonvacuity": "For u = 5 the binary digits are 1, 0, 1 in the list order, giving the polynomial 1 + t².",
+      "quantifiers": "For every nonnegative input u and every complex parameter t, the digit weights are t to the powers indexed by the positions j.",
+      "scope_and_credit": "This definition specializes the weights w_j to t^j as Sobolewski and Ulas do in §1.1, page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest included size n = 2, the matrix has rows (0,1) and (1,t) and hence determinant −1.",
+      "clause": "hankel-determinant",
+      "conclusion": "The scalar expression tested for vanishing is the order-n Hankel determinant H(n,t) itself.",
+      "definitions": "Matrix.of places the weighted digit sum of the ordinary natural sum i.val + j.val in position (i,j). The resulting complex matrix is evaluated by its determinant.",
+      "dependencies": "The entry calculation uses weightedDigitSum, and Mathlib.LinearAlgebra.Matrix.Determinant.Basic supplies the determinant.",
+      "hypotheses": "The conjecture applies this definition only to positive matrix sizes n ≥ 2, with t specialized to twice the chosen primitive root.",
+      "nonvacuity": "The size-two matrix shows H(2,2ζ) = −1 for every admissible root, an example of actual nonvanishing.",
+      "quantifiers": "Each of the two matrix indices ranges independently over the n positions numbered 0 through n−1.",
+      "scope_and_credit": "The matrix and determinant are the polynomially weighted Hankel objects of the authors in §1.1, page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds include order two and size two. Order one and sizes zero and one lie outside the universal implication’s hypotheses.",
+      "clause": "orders-roots-and-sizes",
+      "conclusion": "Every admissible triple is subject to the same zero-set equivalence evaluated at 2 times that root.",
+      "definitions": "IsPrimitiveRoot ζ d expresses that ζ has multiplicative order exactly d, by the equation ζ^d = 1 and divisibility of any exponent giving 1.",
+      "dependencies": "The interpretation of primitivity is supplied by Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots over the complex numbers.",
+      "hypotheses": "Both numeric lower bounds are inclusive. The hypothesis for ζ uses exact order d, so it implements the word primitive.",
+      "nonvacuity": "The complex number −1 has exact order two, so the triple d = 2, ζ = −1, n = 2 satisfies all three hypotheses.",
+      "quantifiers": "The three universal binders range over every order d, every complex root ζ of that order, and every size n satisfying the lower bound.",
+      "scope_and_credit": "The quantifiers belong to Conjecture 5.7 on page 31. Its next sentence specializes to order two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ℓ = d+1 we have q = r = 1 and radius 0. When d divides ℓ, the remainder is d and the correction is 1.",
+      "clause": "interval-radius",
+      "conclusion": "The integer result equals the radius in the two branches of Theorem 5.4, with a correction of 2 for r < d and 1 for r = d.",
+      "definitions": "Writing ℓ−1 = qd + (r−1) yields the displayed remainder and quotient. The power difference 2^(qd)−1 is exactly divisible by 2^d−1 as a geometric series.",
+      "dependencies": "The modulus and quotient use natural numbers, and the power quotient and final subtraction use integers so the interval arithmetic is exact.",
+      "hypotheses": "With ℓ ≥ d+1 and d ≥ 2 the quotient q is at least one, subtraction ℓ−r is exact in ℕ, and 2^d−1 is positive.",
+      "nonvacuity": "For d = 2, the values at ℓ = 3 and ℓ = 4 are respectively 0 and 3, exercising both correction branches.",
+      "quantifiers": "The radius is used for each d ≥ 2 and each witness ℓ ≥ d+1. The pair (q,r) is uniquely determined by d and ℓ.",
+      "scope_and_credit": "This is the radius defined in Theorem 5.4 on page 28, used again in the authors’ A_d on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed exponent is ℓ = d+1 and the first allowed multiplier is s = 1. The index n = 0 fails the positivity test.",
+      "clause": "index-set-witnesses",
+      "conclusion": "The existential witness identifies an allowed interval in the positive-integer index set A_d.",
+      "definitions": "The conjunct 0 < n is intersection with the positive integers, and the natural s with Odd s is exactly a positive odd integer.",
+      "dependencies": "The witness and arithmetic predicates use natural numbers. Interval inequalities separately apply the integer radius and integer casts.",
+      "hypotheses": "Every witness satisfies ℓ ≥ d+1 and the oddness requirement. The order bound d ≥ 2 is supplied by the target.",
+      "nonvacuity": "The pair ℓ = 3, s = 1 is allowed at d = 2 and gives an interval containing both indices 8 and 9.",
+      "quantifiers": "Membership of a given n requires one pair of witnesses ℓ and s, corresponding to membership in the union over all allowed pairs.",
+      "scope_and_credit": "The union and positivity restriction are the authors’ definition following the proof of Theorem 5.4 on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The point center−z−1 is excluded from that interval and the point center+z+1 is included, even at z = 0.",
+      "clause": "half-open-endpoints",
+      "conclusion": "For integer offsets i measured from the center, the two inequalities give precisely −z ≤ i ≤ z+1.",
+      "definitions": "The Lean expression computes the center 2^ℓ s in ℤ and encodes the open left endpoint by < and the closed right endpoint by ≤.",
+      "dependencies": "The endpoint calculation uses zeroRadius and integer arithmetic so that natural subtraction cannot truncate a bound.",
+      "hypotheses": "The inequalities use the radius for exactly the order and exponent of the interval, with s and n cast to integers.",
+      "nonvacuity": "At d = 2, ℓ = 3, s = 1, the interval (7,9] contains 8 and 9 and excludes 7 from this interval.",
+      "quantifiers": "For each admissible pair of witnesses, the two bounds are tested on the same positive integer index n.",
+      "scope_and_credit": "The endpoint signs match the displayed A_d on page 29 and the consecutive offsets in Theorem 5.4 on page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size two is included and has determinant −1. The order-two case is included within the universal statement.",
+      "clause": "zero-set-equivalence",
+      "conclusion": "The right-to-left direction gives vanishing in A_d. The left-to-right direction gives exactness, equivalently nonvanishing at all admissible indices outside A_d.",
+      "definitions": "Evaluating hankelDet at the complex value 2 * ζ produces H(n,2ζ), and inZeroSet d n is the explicit interval membership predicate.",
+      "dependencies": "The equivalence uses both the complex determinant and the integer index set anchored by the preceding clauses.",
+      "hypotheses": "The equivalence has exactly the order, primitivity and size assumptions of the source, with no extra assumption on interval membership.",
+      "nonvacuity": "At d = 2 and ζ = −1, Theorem 5.4 gives vanishing at n = 8, while the size-two evaluation gives nonvanishing at n = 2.",
+      "quantifiers": "The equivalence is asserted for each ordered triple d, ζ, n permitted by the preceding universal quantifiers.",
+      "scope_and_credit": "Sobolewski and Ulas proved membership implies vanishing in Theorem 5.4, and posed the full equivalence as Conjecture 5.7. The later TrureTuring dossier attributes the full formal result to CyclotomicDigitHankel.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf3589f9eb19fbab0b0ee4d6f4c55aa3dbc8d1c1076e65717c99e4beb96ceb3b",
+  "repository": "lean4human/L4H-20261209-112326-82B3-SobolewskiUlasConjecture57CyclotomicHankelZeros",
+  "reviewer_operation": "site-review-fHFr9U-ujD-P1iL9wRGm9-b5I4Mr19Z0zqXbQd6DLf4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1.1, Theorem 5.4, its following A_d definition, and Conjecture 5.7 account for the entire frozen proposition. The anchored clauses check the digit weights, determinant, every order and primitive root and size, the exact radius and its two remainder branches, the interval witnesses and endpoints, and the two directions of the equivalence. The authors prove the vanishing direction in the paper and identify nonvanishing outside A_d as the remaining implication. The subsequent order-two statement abbreviates a specialization of the full claim.",
+  "source_digest": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516",
+  "target_id": "proposition"
+}
