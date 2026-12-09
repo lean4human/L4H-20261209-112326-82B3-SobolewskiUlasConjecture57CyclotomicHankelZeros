@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112326-82B3-SobolewskiUlasConjecture57CyclotomicHankelZeros",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 2$, every primitive $d$th root of unity $\\zeta\\in\\mathbb C$, and every integer $n\\ge 2$, the conjecture asserts that\n$$\nH(n,2\\zeta)=0\\quad\\Longleftrightarrow\\quad n\\in A_d.\n$$",
+          "title": "Sobolewski–Ulas Conjecture 5.7 on Hankel determinant zeros at doubled roots of unity",
+          "value": "An exact zero set upgrades the vanishing intervals in Theorem 5.4 to a classification by the order of the root of unity. It determines which indices have a nonzero determinant for every doubled primitive root of that order."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 2$、每个复数域中的本原 $d$ 次单位根 $\\zeta$ 和每个整数 $n\\ge 2$，猜想断言\n$$\nH(n,2\\zeta)=0\\quad\\Longleftrightarrow\\quad n\\in A_d.\n$$",
+          "title": "Sobolewski–Ulas 猜想 5.7：加权二进制数字和的 Hankel 行列式在二倍单位根处的零点",
+          "value": "确定精确零点集，可将定理 5.4 给出的消失区间推广为按单位根阶数划分的完整分类，并判定在该阶任意二倍本原单位根处哪些指标的行列式非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2607.09376v1, §5.1, Conjecture 5.7 (p. 31), with the radius from Theorem 5.4 (p. 28) and the definition of the index set after its proof (p. 29). 第 5.1 节猜想 5.7（第 31 页），区间半径见定理 5.4（第 28 页），指标集合见定理证明后的定义（第 29 页）。",
+        "path": "README.md",
+        "prior_credit": "Bartosz Sobolewski and Maciej Ulas posed the equivalence. Their Theorem 5.4 proves vanishing at every index in the stated set, and Theorems 4.4 and 5.10 give families of nonvanishing indices at doubled primitive roots. The TrureTuring problem dossier records the full formal proof by CyclotomicDigitHankel.result. Sobolewski 与 Ulas 提出该等价命题，并在定理 5.4 中证明集合内的消失性。定理 4.4 和 5.10 给出二倍本原单位根处的若干非消失指标族。TrureTuring 题目档案登记了 CyclotomicDigitHankel.result 对全称命题的形式化证明。",
+        "revision": "5a42195c65b4f7ef50c926b0d68202ec54d43694",
+        "sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516"
+      },
+      "state": "preparing",
+      "target_digest": "7d925e88f022cbf3a469a874303c0a9bac8dda656b44aff6f5130b588eaeaaf0"
+    }
+  }
 }
