@@ -24,6 +24,30 @@
           "value": "确定精确零点集，可将定理 5.4 给出的消失区间推广为按单位根阶数划分的完整分类，并判定在该阶任意二倍本原单位根处哪些指标的行列式非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible size is 2 and the first order is 2. For ℓ = d+1 the radius is zero, and when ℓ is a multiple of d the shifted remainder equals d. The exact left endpoint is excluded and the right endpoint is included.",
+        "correspondence": {
+          "conclusion": "For every admissible d, ζ and n, H(n,2ζ) vanishes if and only if n lies in A_d.",
+          "correspondence": "Lean uses least-significant-first digits, matrices indexed by Fin n, the quotient and shifted remainder of ℓ−1, and integer endpoint tests that are strict on the left and inclusive on the right. Both directions of the original equivalence occur under the same binders.",
+          "definitions": "The finite weighted binary digit sum defines the entries of the order-n complex Hankel determinant. A_d is the positive integer part of the union over admissible exponents and positive odd multipliers, with the piecewise radius from Theorem 5.4.",
+          "hypotheses": "The order d and index n are natural numbers at least two, and ζ is a complex number of exact multiplicative order d.",
+          "reviewer": "site-review-fHFr9U-ujD-P1iL9wRGm9-b5I4Mr19Z0zqXbQd6DLf4",
+          "scope": "The target is the full Conjecture 5.7. The immediately following t = −2 formulation is its order-two specialization with the complement written as triples. Problem 6.6 separately asks for a description of the structure of the nonvanishing indices.",
+          "source_statement": "Sobolewski and Ulas, arXiv:2607.09376v1, §5.1, Conjecture 5.7, p. 31. Theorem 5.4 and the definition of A_d are on pp. 28–29, and §1.1 on p. 3 defines S and H. https://arxiv.org/pdf/2607.09376v1#page=31"
+        },
+        "dependencies": "Section 1.1 defines the weighted digits and Hankel determinant, and Theorem 5.4 supplies the radius and vanishing implication. The frozen Lean target imports the Mathlib complex numbers, matrix determinant, and primitive-root modules.",
+        "domains": "Digit inputs, the order, size, and union witnesses are natural numbers, with signed radii and endpoints evaluated in ℤ and all matrix entries evaluated in ℂ.",
+        "evidence": {
+          "audit_sha256": "1ef8e68ce0e82f492761a989a5d71b1f6d90303fbdc2ccdd49b7c36ddd68a8c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf3589f9eb19fbab0b0ee4d6f4c55aa3dbc8d1c1076e65717c99e4beb96ceb3b"
+        },
+        "nonvacuity": "At order 2, ζ = −1 is primitive. The size-two determinant is −1, and size 8 lies in the interval (7,9] from ℓ = 3 and s = 1 and has zero determinant by Theorem 5.4.",
+        "preparer": "site-publication-5a42195c65b4f7ef50c926b0d68202ec54d43694",
+        "reviewer": "site-review-fHFr9U-ujD-P1iL9wRGm9-b5I4Mr19Z0zqXbQd6DLf4",
+        "source_sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516",
+        "target_digest": "7d925e88f022cbf3a469a874303c0a9bac8dda656b44aff6f5130b588eaeaaf0"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "5a42195c65b4f7ef50c926b0d68202ec54d43694",
         "sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d925e88f022cbf3a469a874303c0a9bac8dda656b44aff6f5130b588eaeaaf0"
     }
   }
