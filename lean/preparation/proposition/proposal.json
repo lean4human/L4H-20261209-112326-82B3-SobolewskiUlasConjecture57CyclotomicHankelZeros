@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $u\\ge 0$, write $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$ in binary with $\\varepsilon_j\\in\\{0,1\\}$. For $t\\in\\mathbb C$, put\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j",
+      "id": "weighted-binary-digits",
+      "lean_fragment": "def SobolewskiUlasConjecture57.weightedDigitSum (u : ℕ) (t : ℂ) : ℂ :=\n  ((Nat.digits 2 u).mapIdx fun j e => (e : ℂ) * t ^ j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j,\\qquad\nH(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.",
+      "id": "hankel-determinant",
+      "lean_fragment": "noncomputable def SobolewskiUlasConjecture57.hankelDet (n : ℕ) (t : ℂ) : ℂ :=\n  (Matrix.of fun i j : Fin n => weightedDigitSum (i.val + j.val) t).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $d\\ge 2$, every primitive $d$th root of unity $\\zeta\\in\\mathbb C$, and every integer $n\\ge 2$, the conjecture asserts that",
+      "id": "orders-roots-and-sizes",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d → ∀ ζ : ℂ, IsPrimitiveRoot ζ d → ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $\\ell\\ge d+1$, write $\\ell=qd+r$ with integers $q\\ge 1$ and $1\\le r\\le d$, and set\n$$\nz_{d,\\ell}=\n2^r\\frac{2^{qd}-1}{2^d-1}\n-\\begin{cases}2,&r<d,\\\\1,&r=d.\\end{cases}\n$$",
+      "id": "interval-radius",
+      "lean_fragment": "let r := (ℓ - 1) % d + 1\n  let q := (ℓ - r) / d\n  (2 : ℤ) ^ r * (2 ^ (q * d) - 1) / (2 ^ d - 1) - if r < d then 2 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The union ranges over positive odd integers $s$ and uses intervals that are open on the left and closed on the right.",
+      "id": "index-set-witnesses",
+      "lean_fragment": "0 < n ∧ ∃ ℓ s : ℕ, d + 1 ≤ ℓ ∧ Odd s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left(2^\\ell s-z_{d,\\ell}-1,\\ 2^\\ell s+z_{d,\\ell}+1\\right].",
+      "id": "half-open-endpoints",
+      "lean_fragment": "(2 : ℤ) ^ ℓ * s - zeroRadius d ℓ - 1 < n ∧ (n : ℤ) ≤ 2 ^ ℓ * s + zeroRadius d ℓ + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(n,2\\zeta)=0\\quad\\Longleftrightarrow\\quad n\\in A_d.",
+      "id": "zero-set-equivalence",
+      "lean_fragment": "(SobolewskiUlasConjecture57.hankelDet n (2 * ζ) = 0 ↔\n      SobolewskiUlasConjecture57.inZeroSet d n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a42195c65b4f7ef50c926b0d68202ec54d43694",
+  "reading": {
+    "en": {
+      "contribution": "For every order d ≥ 2 and every primitive complex root of that order, the Hankel determinant H(n,2ζ) vanishes exactly on the specified set A_d for n ≥ 2.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas posed Conjecture 5.7 in arXiv:2607.09376v1 (10 July 2026), page 31. Their Theorem 5.4 proves vanishing on A_d. The TrureTuring dossier separately records the full formal proof by CyclotomicDigitHankel.result.",
+      "motivation": "Theorem 5.4 gives explicit vanishing intervals at doubled roots of unity. The conjecture asks whether those intervals account for every vanishing index.",
+      "statement": "For every integer $d\\ge 2$, every primitive $d$th root of unity $\\zeta\\in\\mathbb C$, and every integer $n\\ge 2$, the conjecture asserts that\n$$\nH(n,2\\zeta)=0\\quad\\Longleftrightarrow\\quad n\\in A_d.\n$$",
+      "title": "Sobolewski–Ulas Conjecture 5.7 on Hankel determinant zeros at doubled roots of unity"
+    },
+    "zh": {
+      "contribution": "对每个 d ≥ 2、每个本原 d 次复单位根 ζ 及每个 n ≥ 2，断言 H(n,2ζ) 等于零当且仅当 n 属于指定集合 A_d。",
+      "credit": "Bartosz Sobolewski 与 Maciej Ulas 在 arXiv:2607.09376v1（2026 年 7 月 10 日）第 31 页提出猜想 5.7，并在定理 5.4 证明 A_d 内的消失性。TrureTuring 档案另行登记了 CyclotomicDigitHankel.result 对完整命题的形式化证明。",
+      "motivation": "定理 5.4 给出加权二进制数字和 Hankel 行列式在二倍单位根处的消失区间。猜想询问这些区间是否已给出全部消失指标。",
+      "statement": "对每个整数 $d\\ge 2$、每个复数域中的本原 $d$ 次单位根 $\\zeta$ 和每个整数 $n\\ge 2$，猜想断言\n$$\nH(n,2\\zeta)=0\\quad\\Longleftrightarrow\\quad n\\in A_d.\n$$",
+      "title": "Sobolewski–Ulas 猜想 5.7：加权二进制数字和的 Hankel 行列式在二倍单位根处的零点"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112326-82B3-SobolewskiUlasConjecture57CyclotomicHankelZeros",
+  "review_scope": {
+    "boundary_cases": "The first admissible size is 2 and the first order is 2. For ℓ = d+1 the radius is zero, and when ℓ is a multiple of d the shifted remainder equals d. The exact left endpoint is excluded and the right endpoint is included.",
+    "correspondence": {
+      "conclusion": "For every admissible d, ζ and n, H(n,2ζ) vanishes if and only if n lies in A_d.",
+      "correspondence": "Lean uses least-significant-first digits, matrices indexed by Fin n, the quotient and shifted remainder of ℓ−1, and integer endpoint tests that are strict on the left and inclusive on the right. Both directions of the original equivalence occur under the same binders.",
+      "definitions": "The finite weighted binary digit sum defines the entries of the order-n complex Hankel determinant. A_d is the positive integer part of the union over admissible exponents and positive odd multipliers, with the piecewise radius from Theorem 5.4.",
+      "hypotheses": "The order d and index n are natural numbers at least two, and ζ is a complex number of exact multiplicative order d.",
+      "reviewer": "site-review-fHFr9U-ujD-P1iL9wRGm9-b5I4Mr19Z0zqXbQd6DLf4",
+      "scope": "The target is the full Conjecture 5.7. The immediately following t = −2 formulation is its order-two specialization with the complement written as triples. Problem 6.6 separately asks for a description of the structure of the nonvanishing indices.",
+      "source_statement": "Sobolewski and Ulas, arXiv:2607.09376v1, §5.1, Conjecture 5.7, p. 31. Theorem 5.4 and the definition of A_d are on pp. 28–29, and §1.1 on p. 3 defines S and H. https://arxiv.org/pdf/2607.09376v1#page=31"
+    },
+    "dependencies": "Section 1.1 defines the weighted digits and Hankel determinant, and Theorem 5.4 supplies the radius and vanishing implication. The frozen Lean target imports the Mathlib complex numbers, matrix determinant, and primitive-root modules.",
+    "domains": "Digit inputs, the order, size, and union witnesses are natural numbers, with signed radii and endpoints evaluated in ℤ and all matrix entries evaluated in ℂ.",
+    "nonvacuity": "At order 2, ζ = −1 is primitive. The size-two determinant is −1, and size 8 lies in the interval (7,9] from ℓ = 3 and s = 1 and has zero determinant by Theorem 5.4.",
+    "preparer": "site-publication-5a42195c65b4f7ef50c926b0d68202ec54d43694",
+    "reviewer": "site-review-fHFr9U-ujD-P1iL9wRGm9-b5I4Mr19Z0zqXbQd6DLf4",
+    "source_sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516",
+    "target_digest": "7d925e88f022cbf3a469a874303c0a9bac8dda656b44aff6f5130b588eaeaaf0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2607.09376v1, §5.1, Conjecture 5.7 (p. 31), with the radius from Theorem 5.4 (p. 28) and the definition of the index set after its proof (p. 29). 第 5.1 节猜想 5.7（第 31 页），区间半径见定理 5.4（第 28 页），指标集合见定理证明后的定义（第 29 页）。",
+    "path": "README.md",
+    "prior_credit": "Bartosz Sobolewski and Maciej Ulas posed the equivalence. Their Theorem 5.4 proves vanishing at every index in the stated set, and Theorems 4.4 and 5.10 give families of nonvanishing indices at doubled primitive roots. The TrureTuring problem dossier records the full formal proof by CyclotomicDigitHankel.result. Sobolewski 与 Ulas 提出该等价命题，并在定理 5.4 中证明集合内的消失性。定理 4.4 和 5.10 给出二倍本原单位根处的若干非消失指标族。TrureTuring 题目档案登记了 CyclotomicDigitHankel.result 对全称命题的形式化证明。",
+    "revision": "5a42195c65b4f7ef50c926b0d68202ec54d43694",
+    "sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516"
+  },
+  "source_digest": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516",
+  "sources": {
+    "README.md": {
+      "sha256": "025790c0241cff5d5d56c9b4ac449b73c7258f583e2d8daf2fe06deeb1790516"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots\n\n/-- The binary digits of `u` weighted by powers of `t`, starting at the least significant digit. -/\ndef SobolewskiUlasConjecture57.weightedDigitSum (u : ℕ) (t : ℂ) : ℂ :=\n  ((Nat.digits 2 u).mapIdx fun j e => (e : ℂ) * t ^ j).sum\n\n/-- The order-`n` Hankel determinant of the weighted binary digit sums. -/\nnoncomputable def SobolewskiUlasConjecture57.hankelDet (n : ℕ) (t : ℂ) : ℂ :=\n  (Matrix.of fun i j : Fin n => weightedDigitSum (i.val + j.val) t).det\n\n/-- The radius in Theorem 5.4, using the remainder in `{1, …, d}` for `ℓ ≥ d + 1`. -/\ndef SobolewskiUlasConjecture57.zeroRadius (d ℓ : ℕ) : ℤ :=\n  let r := (ℓ - 1) % d + 1\n  let q := (ℓ - r) / d\n  (2 : ℤ) ^ r * (2 ^ (q * d) - 1) / (2 ^ d - 1) - if r < d then 2 else 1\n\n/-- Membership of the positive integer `n` in the half-open intervals defining `A_d`. -/\ndef SobolewskiUlasConjecture57.inZeroSet (d n : ℕ) : Prop :=\n  0 < n ∧ ∃ ℓ s : ℕ, d + 1 ≤ ℓ ∧ Odd s ∧\n    (2 : ℤ) ^ ℓ * s - zeroRadius d ℓ - 1 < n ∧ (n : ℤ) ≤ 2 ^ ℓ * s + zeroRadius d ℓ + 1\n\n/-- Sobolewski–Ulas, arXiv:2607.09376v1, §5.1, Conjecture 5.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ ζ : ℂ, IsPrimitiveRoot ζ d → ∀ n : ℕ, 2 ≤ n →\n    (SobolewskiUlasConjecture57.hankelDet n (2 * ζ) = 0 ↔\n      SobolewskiUlasConjecture57.inZeroSet d n)\n",
+    "state": "preparing",
+    "target_digest": "7d925e88f022cbf3a469a874303c0a9bac8dda656b44aff6f5130b588eaeaaf0"
+  },
+  "target_id": "proposition"
+}
